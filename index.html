@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星盘坐标 · Birth Chart</title>
+  <meta name="description" content="" />
+  <meta name="theme-color" content="#DEF4E6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="announce" href="#" id="announce">
+    <span id="announceMascot"></span><span data-i18n="announce"></span><b><span data-i18n="announceLink"></span> ›</b>
+  </a>
+
+  <header class="nav">
+    <div class="nav-in">
+      <a class="logo" href="#" id="logo"><span class="logo-icon" id="logoIcon"></span><span class="logo-text" data-i18n="brand"></span></a>
+      <div class="nav-right">
+        <nav id="langSwitch" class="lang-switch" aria-label="Language"></nav>
+        <button class="pill-black nav-cta" id="navCta" type="button" data-i18n="navCta"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro">
+      <div class="hero-band intro-band">
+        <svg class="hero-deco" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="600" cy="520" r="420" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="600" cy="520" r="330" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 10"/>
+          <circle cx="600" cy="520" r="240" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <div class="wrap hero-inner">
+          <div class="app-icon" id="introIcon"></div>
+          <p class="brand-sub" data-i18n="brandSub"></p>
+          <h1 class="h1" data-i18n="introTitle"></h1>
+          <p class="lead" data-i18n="introLead"></p>
+
+          <form id="form" class="form-card" autocomplete="off">
+            <div class="field">
+              <label for="name"><span data-i18n="nameLabel"></span> <span class="opt" data-i18n="optional"></span></label>
+              <input id="name" type="text" maxlength="16" data-i18n-ph="namePh" />
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="date" data-i18n="dateLabel"></label>
+                <input id="date" type="date" required min="1900-01-01" max="2100-12-31" value="2000-04-10" />
+              </div>
+              <div class="field">
+                <label for="time" data-i18n="timeLabel"></label>
+                <input id="time" type="time" value="12:00" />
+                <label class="check"><input id="unknownTime" type="checkbox" /> <span data-i18n="unknownTime"></span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="city" data-i18n="cityLabel"></label>
+              <select id="city"></select>
+            </div>
+            <div id="manual" class="row manual hidden">
+              <div class="field"><label for="lat" data-i18n="latLabel"></label><input id="lat" type="number" step="0.001" min="-90" max="90" value="31.230" /></div>
+              <div class="field"><label for="lon" data-i18n="lonLabel"></label><input id="lon" type="number" step="0.001" min="-180" max="180" value="121.474" /></div>
+              <div class="field"><label for="utc" data-i18n="utcLabel"></label><input id="utc" type="number" step="0.5" min="-12" max="14" value="8" /></div>
+            </div>
+            <p class="hint" data-i18n="hint"></p>
+            <button class="pill-black btn-submit" type="submit" data-i18n="submit"></button>
+            <p class="disclaimer" data-i18n="disclaimer"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="band band-white">
+        <div class="wrap">
+          <div class="sec-head"><h2 class="h2" data-i18n="mascotsTitle"></h2><p class="sec-desc" data-i18n="mascotsDesc"></p></div>
+          <div id="mascotStrip" class="mascot-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="hidden"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-mascots" id="footerMascots"></div>
+      <p data-i18n="footer"></p>
+      <p class="fine" data-i18n="footerFine"></p>
+    </div>
+  </footer>
+
+  <script src="vendor/astronomy.browser.min.js"></script>
+  <script src="js/astro.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/mascots.js"></script>
+  <script src="js/i18n/zh.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/ja.js"></script>
+  <script src="js/i18n/ko.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
